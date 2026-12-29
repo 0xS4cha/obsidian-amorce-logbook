@@ -1,0 +1,34 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where
+      options:
+        - The tasks written in a note
+        - Finding or creating the daily note
+        - Settings
+        - The connection with Amorce
+        - Building or installing
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: plugin 0.1.0, Obsidian 1.8, Amorce 1.7, macOS 26.2
+  - type: textarea
+    id: logs
+    attributes:
+      label: Output or screenshots
+      description: Messages starting with Amorce Logbook in the developer console, or a screenshot. Remove what you want to keep private.
