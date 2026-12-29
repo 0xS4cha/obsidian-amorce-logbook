@@ -1,0 +1,18 @@
+{
+  "name": "obsidian-amorce-logbook",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "core": "cargo build --quiet --release --target wasm32-unknown-unknown --manifest-path core/Cargo.toml",
+    "build": "npm run core && tsc --noEmit && node build.mjs",
+    "test": "cargo test --quiet --manifest-path core/Cargo.toml && npm run build && node --test test/plugin.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "obsidian": "^1.16.0",
+    "typescript": "^7.1.2"
+  }
+}

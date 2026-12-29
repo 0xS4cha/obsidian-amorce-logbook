@@ -1,0 +1,10 @@
+{
+  "id": "amorce-logbook",
+  "name": "Amorce Logbook",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.7",
+  "description": "Writes the tasks you finish in Amorce into your daily notes.",
+  "author": "Sxcha",
+  "authorUrl": "https://github.com/0xS4cha",
+  "isDesktopOnly": true
+}
