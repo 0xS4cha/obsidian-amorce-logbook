@@ -6,15 +6,12 @@ import { createDaily, dailyPath, moment } from "./notes";
 interface Settings {
   heading: string;
   steps: boolean;
-  /** Minutes. 0 for never. */
   every: number;
   helper: string;
 }
 
 const usual: Settings = { heading: "## Amorce", steps: true, every: 30, helper: usualHelper };
-/** Finished tasks can still change for a while: undone, or synced late from the iPhone. */
 const recentDays = 7;
-/** Amorce gives a year at most. */
 const allDays = 364;
 
 export default class AmorceLogbook extends Plugin {
@@ -46,7 +43,6 @@ export default class AmorceLogbook extends Plugin {
     await this.saveData(this.settings);
   }
 
-  /** On its own: Amorce stays closed when it is closed, and a problem goes to the console only. */
   private async syncQuietly(): Promise<void> {
     if (this.settings.every === 0 || !(await isRunning())) return;
     try {
@@ -65,12 +61,10 @@ export default class AmorceLogbook extends Plugin {
     }
   }
 
-  /** How many notes changed. */
   async write(days: number): Promise<number> {
     if (!this.core || this.isBusy) return 0;
     this.isBusy = true;
     try {
-      // One day more than needed: Amorce counts in hours, so the oldest day it gives is cut in half.
       const list = await readList(this.settings.helper, days + 1);
       const tasks = this.core.days(list);
       const wanted = Array.from({ length: days }, (_, back) => moment().subtract(back, "days").format("YYYY-MM-DD"));
@@ -78,7 +72,6 @@ export default class AmorceLogbook extends Plugin {
       const problems: string[] = [];
       for (const day of wanted) {
         try {
-          // A day that lost its tasks is only cleaned up while it is recent.
           if (tasks[day] || days === recentDays) count += (await this.writeDay(this.core, day, tasks[day] ?? [])) ? 1 : 0;
         } catch (error) {
           problems.push(`${day}: ${(error as Error).message}`);
@@ -97,7 +90,6 @@ export default class AmorceLogbook extends Plugin {
     if (!file) return false;
     const note = await this.app.vault.read(file);
     if (page(note) === note) return false;
-    // Reads it again by itself, so that nothing typed meanwhile is lost.
     await this.app.vault.process(file, page);
     return true;
   }

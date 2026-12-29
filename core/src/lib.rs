@@ -1,5 +1,3 @@
-//! What the plugin decides: which task goes to which day, and how a note changes. It touches no file.
-
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -17,13 +15,11 @@ struct List {
 #[derive(Deserialize, Serialize, Clone, Debug, PartialEq)]
 pub struct Task {
     title: String,
-    /// `2026-12-29T22:13`, in the user's time.
     done_at: String,
     #[serde(default)]
     steps_done: Vec<String>,
 }
 
-/// The finished tasks of each day, the earliest first.
 pub fn days(list: &str) -> Result<BTreeMap<String, Vec<Task>>, String> {
     let list: List = serde_json::from_str(list).map_err(|error| format!("Amorce answered something unknown: {error}"))?;
     let mut tasks = list.done;
@@ -44,7 +40,6 @@ pub struct Page {
     pub steps: bool,
 }
 
-/// The note with its tasks up to date. Only what is between the two marks ever changes.
 pub fn write(page: &Page) -> Result<String, String> {
     let Page { note, heading, tasks, steps } = page;
     let mut block = format!("{START}\n");
@@ -68,7 +63,6 @@ pub fn write(page: &Page) -> Result<String, String> {
     }
 }
 
-/// Under the heading when the note has it, as with a template. Otherwise at the end.
 fn insert(note: &str, heading: &str, block: &str) -> String {
     if !heading.is_empty()
         && let Some(start) = find(note, heading)
@@ -82,7 +76,6 @@ fn insert(note: &str, heading: &str, block: &str) -> String {
     format!("{before}{space}{heading}{block}\n")
 }
 
-/// Where a line that says exactly this begins.
 fn find(note: &str, wanted: &str) -> Option<usize> {
     let mut at = 0;
     for line in note.split_inclusive('\n') {
@@ -94,7 +87,6 @@ fn find(note: &str, wanted: &str) -> Option<usize> {
     None
 }
 
-/// On one line, and without anything that looks like a mark.
 fn line(text: &str) -> String {
     text.split_whitespace().collect::<Vec<_>>().join(" ").replace("%%", "%")
 }

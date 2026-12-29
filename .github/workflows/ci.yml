@@ -14,7 +14,6 @@ jobs:
       - run: npm ci
       - run: cargo clippy --locked --all-targets --manifest-path core/Cargo.toml -- -D warnings
       - run: npm test
-      # Obsidian takes the files of a release named after the version, without a "v".
       - if: github.ref_type == 'tag'
         run: gh release create "$GITHUB_REF_NAME" main.js manifest.json --draft --title "$GITHUB_REF_NAME"
         env: { GH_TOKEN: "${{ github.token }}" }

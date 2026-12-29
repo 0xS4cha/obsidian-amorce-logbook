@@ -7,7 +7,6 @@ await build({
   minify: true,
   format: "cjs",
   target: "es2022",
-  // Obsidian loads one file, so the Rust part travels inside it.
   loader: { ".wasm": "binary" },
   external: ["obsidian", "node:child_process"],
 });

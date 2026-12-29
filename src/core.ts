@@ -13,7 +13,6 @@ interface Exports {
   release(text: number, length: number): void;
 }
 
-/** The Rust part, in core/: it decides, and this plugin reads and writes the notes. */
 export class Core {
   private constructor(private readonly rust: Exports) {}
 

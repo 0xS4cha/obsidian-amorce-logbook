@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-// Stands for amorce-mcp: answers with the list in FAKE_LIST, or refuses when there is none.
 import { createInterface } from "node:readline";
 
 for await (const line of createInterface({ input: process.stdin })) {

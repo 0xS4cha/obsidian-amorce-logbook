@@ -1,4 +1,3 @@
-// Just enough of Obsidian to run the plugin: notes in memory.
 import moment from "moment";
 
 export { moment };

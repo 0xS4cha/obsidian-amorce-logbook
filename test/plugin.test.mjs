@@ -5,7 +5,6 @@ import { fileURLToPath } from "node:url";
 import moment from "moment";
 import * as obsidian from "./obsidian.mjs";
 
-// The file Obsidian loads, with the notes above in place of the real ones.
 const require = createRequire(import.meta.url);
 const Module = require("node:module");
 const load = Module._load;
@@ -59,7 +58,6 @@ test("problems are said, and nothing is written", { skip: !!process.env.AMORCE_M
   assert.equal(app.files.size, 0);
 });
 
-// AMORCE_MCP=…/build/try/Amorce.app/Contents/Helpers/amorce-mcp npm test
 test("with the real app", { skip: !process.env.AMORCE_MCP }, async () => {
   const { app, plugin } = await start({});
   await plugin.write(7);

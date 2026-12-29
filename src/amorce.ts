@@ -2,12 +2,10 @@ import { execFile, spawn } from "node:child_process";
 
 export const usualHelper = "/Applications/Amorce.app/Contents/Helpers/amorce-mcp";
 
-/** Asking for the list opens Amorce when it is closed, so the regular check looks first. */
 export function isRunning(): Promise<boolean> {
   return new Promise((resolve) => execFile("/usr/bin/pgrep", ["-x", "Amorce"], (error) => resolve(!error)));
 }
 
-/** Reads the list through the program Amorce keeps for that. Nothing in the list changes. */
 export function readList(helper: string, days: number): Promise<string> {
   return new Promise((resolve, reject) => {
     const child = spawn(helper, [], { stdio: ["pipe", "pipe", "ignore"], timeout: 20_000 });
