@@ -4,11 +4,27 @@
 
 - a Mac with Amorce 1.7 or later
 - Obsidian 1.5.7 or later
-- Node.js 22 and [Rust](https://rustup.rs) 1.88 or later, to build the plugin
 
 ## Install
 
 The plugin is not in the list of community plugins yet.
+
+1. From the folder of your vault, download it:
+
+   ```bash
+   mkdir -p .obsidian/plugins/amorce-logbook && cd .obsidian/plugins/amorce-logbook
+   curl -fLO https://github.com/0xS4cha/obsidian-amorce-logbook/releases/latest/download/main.js
+   curl -fLO https://github.com/0xS4cha/obsidian-amorce-logbook/releases/latest/download/manifest.json
+   ```
+
+2. In Obsidian, open Settings › Community plugins and turn on **Amorce Logbook**. Restart Obsidian if it is not there.
+3. In Amorce, turn on **Settings › AI › Connect an AI**. The plugin goes through the same door as the AI apps, only to read.
+
+With the [BRAT](https://github.com/TfTHacker/obsidian42-brat) plugin, add `0xS4cha/obsidian-amorce-logbook` instead: it also follows the new versions.
+
+## Build
+
+It takes Node.js 22 and [Rust](https://rustup.rs) 1.88 or later.
 
 ```bash
 git clone https://github.com/0xS4cha/obsidian-amorce-logbook
@@ -18,9 +34,7 @@ npm install
 npm run build
 ```
 
-1. Put `main.js` and `manifest.json` in `<your vault>/.obsidian/plugins/amorce-logbook/`.
-2. In Obsidian, open Settings › Community plugins and turn on **Amorce Logbook**.
-3. In Amorce, turn on **Settings › AI › Connect an AI**. The plugin goes through the same door as the AI apps, only to read.
+Then copy `main.js` and `manifest.json` to `.obsidian/plugins/amorce-logbook/` in a vault made for tests.
 
 ## Everyday commands
 
